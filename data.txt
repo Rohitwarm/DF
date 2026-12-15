@@ -1,0 +1,611 @@
+Digital Forensics Lab Manual – Assignments 1 to 12
+
+I’ll use a more practical format this time, suitable for performing the
+experiments in your computer lab and writing them in your record book.
+
+Each assignment will contain:
+
+1.  Title
+2.  Objective
+3.  Tools to Use
+4.  Procedure – Step-by-step instructions, including software names,
+    tabs, menus, buttons and their functions.
+5.  Outcome
+
+Practical note: The procedures below use commonly available Windows
+forensic tools. Menu names may vary slightly depending on the installed
+version. Use sample forensic images, test accounts and authorized lab
+systems rather than modifying original evidence.
+
+------------------------------------------------------------------------
+
+Assignment 1: Installation and Configuration of Digital Forensics Environment
+
+Title: Installation and Configuration of Digital Forensics Environment
+
+Objective: To install and configure essential digital forensic tools and
+prepare a workstation for forensic investigation.
+
+Tools to Use: - Windows 10/11 - FTK Imager - Autopsy - Sleuth Kit -
+Wireshark - Volatility Framework - WinPmem
+
+Procedure:
+
+1.  Start the Windows computer and log in using an administrator
+    account.
+2.  Open a web browser and visit the official websites of the required
+    forensic tools.
+3.  Download the Windows installer for FTK Imager and run the setup
+    file.
+4.  Follow the installation wizard by clicking Next → Install → Finish.
+5.  Download and install Autopsy using its installation wizard.
+6.  Install Wireshark and allow the installation of Npcap when prompted,
+    as it is required for packet capture.
+7.  Install Python and configure the Volatility Framework according to
+    its installation requirements.
+8.  Download WinPmem and extract its executable into a dedicated
+    forensic tools folder.
+9.  Create a folder named Digital_Forensics_Lab on the desktop.
+10. Inside it, create separate folders named Evidence, Disk_Images,
+    Memory_Dumps, Network_Captures and Reports.
+11. Launch each installed application and verify that it opens
+    successfully.
+12. Check the available storage space and ensure that the evidence
+    folders are accessible.
+
+Outcome: The digital forensic workstation was successfully prepared with
+the required forensic tools and directory structure.
+
+------------------------------------------------------------------------
+
+Assignment 2: Forensic Image Acquisition and Drive Acquisition with Integrity Verification
+
+Title: Forensic Image Acquisition and Drive Acquisition with Integrity
+Verification
+
+Objective: To create a forensic image of a storage device and verify its
+integrity using hash values.
+
+Tools to Use: - FTK Imager - USB storage device or sample disk - Write
+blocker - MD5/SHA-256
+
+Procedure:
+
+1.  Connect the authorized USB drive or test storage device to the
+    forensic workstation through a hardware write blocker.
+2.  Open FTK Imager with administrator privileges.
+3.  Click File → Create Disk Image from the menu bar.
+4.  In the Select Source window, select Physical Drive and click Next.
+5.  Select the required physical drive from the available drive list.
+6.  Click Finish to open the Create Image window.
+7.  Click Add and select the required image format, such as E01 or
+    Raw (dd).
+8.  Click Next and enter the evidence details, including case number,
+    examiner name and description.
+9.  Browse and select the destination folder where the forensic image
+    will be saved.
+10. Enable the option to calculate verification hashes, where available,
+    and click Start.
+11. Wait until the imaging process is completed and check the
+    acquisition log.
+12. Open the image or acquisition report and compare the calculated hash
+    values to verify that the acquired image matches the source data.
+
+Outcome: A forensic image was successfully acquired and its integrity
+was verified using cryptographic hash values.
+
+Reference: FTK Imager User Guide – Creating Forensic Images.
+
+------------------------------------------------------------------------
+
+Assignment 3: File System Analysis using Sleuth Kit and Autopsy
+
+Title: File System Analysis using Sleuth Kit and Autopsy
+
+Objective: To examine a forensic disk image and identify existing,
+deleted and hidden files using Autopsy and Sleuth Kit.
+
+Tools to Use: - Autopsy - Sleuth Kit - Sample forensic disk image
+
+Procedure:
+
+1.  Open the Autopsy application.
+2.  On the welcome screen, click Create New Case.
+3.  Enter the case name, case number and examiner details.
+4.  Select the case storage location and click Next → Finish.
+5.  The Add Data Source wizard will open. Select Disk Image or VM File.
+6.  Click Next and browse to the forensic image file.
+7.  Select the appropriate time zone and continue.
+8.  In the Configure Ingest Modules window, enable modules such as
+    Recent Activity, File Type Identification, Hash Lookup and
+    Embedded File Extractor, as appropriate.
+9.  Click Next to start the ingest process.
+10. After processing, expand Data Sources in the left navigation panel.
+11. Open Views → File Types to examine files according to their
+    categories.
+12. Select Views → Deleted Files to identify deleted files.
+13. Open individual files in the content viewer to examine their
+    contents and metadata.
+14. Record important file names, paths, timestamps and findings.
+
+Outcome: The forensic disk image was analyzed successfully, and
+existing, deleted and hidden file artifacts were identified.
+
+------------------------------------------------------------------------
+
+Assignment 4: Registry, Email, Browser, PDF, Page File and Malware Artifact Analysis
+
+Title: Registry, Email, Browser, PDF, Page File and Malware Artifact
+Analysis
+
+Objective: To examine Windows Registry, email, browser, PDF, page file
+and malware-related artifacts to identify useful digital evidence.
+
+Tools to Use: - Registry Explorer - Autopsy - Browser History Viewer or
+Autopsy - PDF metadata tools - strings utility - Sample forensic disk
+image
+
+Procedure:
+
+1.  Open Autopsy and create a new case using Create New Case.
+2.  Click Add Data Source and select the sample forensic disk image.
+3.  Configure the ingest modules and start the analysis.
+4.  Registry Analysis:
+    -   Open Registry Explorer.
+    -   Click File → Load Hive.
+    -   Browse to the extracted Windows Registry hive files.
+    -   Load SOFTWARE, SYSTEM and NTUSER.DAT.
+    -   Expand registry keys to examine installed applications, user
+        information and system configuration.
+5.  Browser Artifact Analysis:
+    -   In Autopsy, navigate to Results → Extracted Content.
+    -   Examine browser history, cookies, downloads and search-related
+        artifacts.
+    -   Record website URLs and available timestamps.
+6.  Email Analysis:
+    -   Navigate to the email-related files in the data source.
+    -   Open supported email files such as .eml or .pst using compatible
+        viewers.
+    -   Examine sender, receiver, subject and attachment information.
+7.  PDF Analysis:
+    -   Locate PDF files in Autopsy.
+    -   Export a sample PDF and open it using a PDF metadata viewer.
+    -   Examine author, creation date and modification date.
+8.  Page File Analysis:
+    -   Locate pagefile.sys in the Windows system image, if available.
+    -   Export a working copy for examination.
+    -   Use a forensic strings/search utility to identify readable text
+        fragments.
+9.  Malware Artifact Analysis:
+    -   Identify suspicious executable files from the forensic image.
+    -   Calculate their hashes and examine their metadata.
+    -   Use PEStudio to inspect suspicious executable properties.
+10. Record the relevant artifacts, timestamps and observations in the
+    investigation report.
+
+Outcome: Windows Registry, browser, email, PDF, page file and suspicious
+file artifacts were examined to identify relevant digital evidence.
+
+------------------------------------------------------------------------
+
+Assignment 5: File Recovery and Deleted File Reconstruction Techniques
+
+Title: File Recovery and Deleted File Reconstruction Techniques
+
+Objective: To recover deleted files and reconstruct available digital
+evidence using forensic recovery techniques.
+
+Tools to Use: - Autopsy - FTK Imager - PhotoRec (TestDisk) - Sample disk
+image
+
+Procedure:
+
+1.  Open Autopsy and create a new forensic case.
+2.  Click Add Data Source → Disk Image or VM File.
+3.  Browse and select the sample disk image.
+4.  Enable File Type Identification and other relevant ingest modules.
+5.  Start the ingest process and wait for the analysis to finish.
+6.  In the left navigation panel, expand Views → Deleted Files.
+7.  Select a deleted file and examine its name, file type, size and
+    metadata.
+8.  Right-click the recoverable file and select the available export
+    option, such as Extract File(s).
+9.  Select a separate destination folder to save the recovered file.
+10. For additional file carving, open PhotoRec.
+11. Select the source disk image and choose the appropriate partition.
+12. Select the filesystem type and choose the File Opt option to select
+    required file formats.
+13. Choose the destination folder and start the recovery process.
+14. Open the recovered files and verify their contents.
+15. Record the recovered file names, formats and recovery results.
+
+Outcome: Deleted files were identified and recoverable files were
+successfully extracted using forensic recovery tools.
+
+------------------------------------------------------------------------
+
+Assignment 6: Recovery of Plain-Text Passwords and Credential Artifacts
+
+Title: Recovery of Plain-Text Passwords and Credential Artifacts
+
+Objective: To identify and examine stored password-related information
+and credential artifacts from authorized forensic evidence.
+
+Tools to Use: - Autopsy - Windows Credential Manager - Browser forensic
+tools - Registry Explorer - Sample forensic image or test Windows
+account
+
+Procedure:
+
+1.  Open Autopsy and create a new case.
+2.  Click Add Data Source and load the authorized forensic image.
+3.  Run the ingest process to identify files and user-related artifacts.
+4.  Navigate to Views → File Types and locate browser databases and
+    configuration files.
+5.  Examine browser-related files such as Login Data in Chromium-based
+    browser profiles.
+6.  Export the relevant browser database to a separate analysis folder.
+7.  Open the test Windows system and search for Credential Manager using
+    the Start menu.
+8.  Open Credential Manager → Web Credentials to examine available saved
+    web credential entries.
+9.  Select Windows Credentials to inspect available Windows-related
+    credential entries.
+10. Open Registry Explorer and load the relevant user Registry hive for
+    additional credential-related artifact examination.
+11. Examine available metadata, account names and credential storage
+    references.
+12. Record the locations and types of identified credential artifacts
+    without exposing actual passwords.
+
+Outcome: Password-related artifacts and stored credential references
+were identified and examined from authorized test evidence.
+
+------------------------------------------------------------------------
+
+Assignment 7: Clipboard Content Recovery and User Activity Reconstruction
+
+Title: Clipboard Content Recovery and User Activity Reconstruction
+
+Objective: To examine available clipboard artifacts and reconstruct user
+activities using Windows forensic evidence.
+
+Tools to Use: - Autopsy - Windows Clipboard History - Windows Event
+Viewer - Registry Explorer - Sample memory dump or forensic image
+
+Procedure:
+
+1.  Open the Windows test system and press Windows + V to open Clipboard
+    History.
+2.  Examine the available clipboard entries, if clipboard history was
+    previously enabled.
+3.  For forensic analysis, open Autopsy and create a new case.
+4.  Add the sample forensic image using Add Data Source.
+5.  Enable the Recent Activity ingest module and start processing.
+6.  Navigate to Results → Extracted Content to examine available recent
+    activity artifacts.
+7.  Examine recent documents, browser history, downloads and application
+    usage information.
+8.  Open Windows Event Viewer by pressing Windows + R, typing
+    eventvwr.msc and pressing Enter.
+9.  Expand Windows Logs and select Security, System or Application.
+10. Click Filter Current Log to examine relevant event IDs and
+    timestamps.
+11. Use Registry Explorer to examine user activity-related Registry
+    artifacts.
+12. Compare timestamps from different sources to reconstruct the
+    sequence of user activities.
+13. Document the findings and available clipboard evidence.
+
+Outcome: Available clipboard artifacts and Windows activity records were
+examined to reconstruct user activities.
+
+------------------------------------------------------------------------
+
+Assignment 8: Analysis of Suspicious Files and Forensic Data Extraction
+
+Title: Analysis of Suspicious Files and Forensic Data Extraction
+
+Objective: To identify suspicious files, examine their properties and
+extract relevant forensic information.
+
+Tools to Use: - Autopsy - PEStudio - VirusTotal - FTK Imager -
+HashMyFiles or PowerShell
+
+Procedure:
+
+1.  Open Autopsy and create a new forensic case.
+2.  Add the sample disk image using Add Data Source.
+3.  Start the ingest process and wait for file identification.
+4.  Navigate to Views → File Types → By Extension to locate executable
+    files.
+5.  Identify suspicious files based on their names, locations,
+    extensions and metadata.
+6.  Right-click a suspicious file and select the available
+    Extract File(s) option.
+7.  Open PEStudio and click File → Open.
+8.  Browse and select the extracted executable file.
+9.  Examine the Indicators, Imports, Strings, Sections and Resources
+    tabs.
+10. Note suspicious indicators such as unusual imports, embedded strings
+    and unexpected file properties.
+11. Calculate the file’s SHA-256 hash using PowerShell or HashMyFiles.
+12. Open VirusTotal in a web browser and search for the file hash.
+13. Review the available detection results and threat intelligence
+    information.
+14. Save screenshots and record the suspicious indicators in the
+    forensic report.
+
+Outcome: Suspicious files were examined, their properties and hashes
+were extracted, and available threat intelligence information was
+reviewed.
+
+------------------------------------------------------------------------
+
+Assignment 9: Case Creation, Evidence Documentation and Hash Verification
+
+Title: Case Creation, Evidence Documentation and Hash Verification
+
+Objective: To create a forensic investigation case, maintain evidence
+documentation and verify evidence integrity.
+
+Tools to Use: - Autopsy - FTK Imager - HashMyFiles or PowerShell -
+Evidence documentation sheet
+
+Procedure:
+
+1.  Open Autopsy and click Create New Case.
+2.  Enter the case name, case number, examiner name and case storage
+    location.
+3.  Click Next → Finish to create the case.
+4.  Click Add Data Source and select the appropriate evidence source.
+5.  Browse and select the forensic image or authorized evidence file.
+6.  Complete the data source wizard and start the analysis.
+7.  Open FTK Imager and select File → Add Evidence Item.
+8.  Select the appropriate evidence type, such as Image File, and browse
+    to the evidence.
+9.  Expand the evidence tree to view the available files and folders.
+10. Right-click the evidence item and select the available verification
+    or image verification option.
+11. Calculate SHA-256 hash values using FTK Imager or PowerShell.
+12. Record the evidence ID, source, file name, collection date, hash
+    value and examiner details.
+13. Maintain a chain of custody record showing every authorized transfer
+    or handling of evidence.
+14. Save the case details and prepare the final evidence documentation.
+
+Outcome: A forensic case was created, evidence was documented and
+integrity verification was performed using hash values.
+
+------------------------------------------------------------------------
+
+Assignment 10: Windows Image Analysis and Physical Memory Acquisition
+
+Title: Windows Image Analysis and Physical Memory Acquisition
+
+Objective: To acquire physical memory (RAM) from a Windows system and
+examine the collected memory image for forensic investigation.
+
+Tools to Use: - WinPmem - FTK Imager - Volatility Framework -
+PowerShell - Windows 10/11
+
+Procedure:
+
+1.  Start the Windows forensic workstation and log in using an
+    administrator account.
+
+2.  Download and extract WinPmem into a folder named Memory_Acquisition.
+
+3.  Open Command Prompt as Administrator.
+
+4.  Navigate to the WinPmem folder using the cd command.
+
+5.  Execute the WinPmem acquisition command using the supported syntax
+    for the downloaded version. For example:
+
+        winpmem_mini_x64.exe memory.raw
+
+6.  Wait until the memory acquisition process is completed.
+
+7.  Open File Explorer and navigate to the output folder.
+
+8.  Verify that the memory dump file (memory.raw) has been created.
+
+9.  Open PowerShell and calculate its SHA-256 hash:
+
+        Get-FileHash .\memory.raw -Algorithm SHA256
+
+10. Open FTK Imager and click File → Add Evidence Item.
+
+11. Select Image File, browse to the memory dump and add it where
+    supported by the installed version.
+
+12. Record the memory acquisition details, file size and hash value.
+
+13. Store the memory dump securely for further analysis using
+    Volatility.
+
+Outcome: Physical memory was successfully acquired from the Windows
+system and stored as a forensic memory image with its integrity hash
+recorded.
+
+------------------------------------------------------------------------
+
+Assignment 11: Memory Analysis using Volatility Framework and Malware-Infected System Investigation
+
+Title: Memory Analysis using Volatility Framework and Malware-Infected
+System Investigation
+
+Objective: To analyze a Windows memory dump using Volatility and
+identify suspicious processes, network connections and possible malware
+activities.
+
+Tools to Use: - Volatility 3 - WinPmem - Windows PowerShell or Command
+Prompt - Memory dump file
+
+Procedure:
+
+1.  Download and configure Volatility 3 on the forensic workstation.
+
+2.  Copy the previously acquired memory dump into the Volatility working
+    directory.
+
+3.  Open Command Prompt or PowerShell in the Volatility directory.
+
+4.  Execute the following command to identify basic system information:
+
+        python vol.py -f memory.raw windows.info
+
+5.  Examine the output to identify the operating system version and
+    system information.
+
+6.  Execute the following command to list running processes:
+
+        python vol.py -f memory.raw windows.pslist
+
+7.  Examine the process names, process IDs and parent process IDs.
+
+8.  Use the following command to examine the process tree:
+
+        python vol.py -f memory.raw windows.pstree
+
+9.  Execute the following command to identify available network
+    connections:
+
+        python vol.py -f memory.raw windows.netscan
+
+10. Use the following command to examine loaded DLLs:
+
+    python vol.py -f memory.raw windows.dlllist
+
+11. Examine suspicious process names, unusual parent-child relationships
+    and unexpected network connections.
+12. Run the following command to identify potentially injected or
+    suspicious memory regions:
+
+    python vol.py -f memory.raw windows.malfind
+
+13. Compare the findings with normal Windows processes and identify
+    possible malware indicators.
+14. Save the command outputs and prepare a report containing suspicious
+    processes and network artifacts.
+
+Outcome: The Windows memory dump was analyzed using Volatility, and
+suspicious processes, network connections and possible malware-related
+artifacts were identified.
+
+Reference: Volatility 3 official documentation and Windows plugin
+reference.
+
+------------------------------------------------------------------------
+
+Assignment 12: Network Traffic Capture and Analysis using Wireshark
+
+Title: Network Traffic Capture and Analysis using Wireshark
+
+Objective: To capture, monitor and analyze network packets using
+Wireshark for digital forensic investigation.
+
+Tools to Use: - Wireshark - Npcap - Windows 10/11 - Internet or
+authorized test network
+
+Procedure:
+
+1.  Download and install Wireshark from its official website.
+2.  During installation, install Npcap when prompted.
+3.  Open Wireshark from the Windows Start menu.
+4.  On the welcome screen, identify the available network interfaces
+    such as Wi-Fi and Ethernet.
+5.  Select the active network interface by double-clicking it to start
+    packet capture.
+6.  Generate network traffic by accessing a website or performing a DNS
+    lookup.
+7.  Observe the captured packets in the packet list panel.
+8.  Click on an individual packet to examine its details in the Packet
+    Details panel.
+9.  Enter dns in the Display Filter bar and press Enter to view DNS
+    traffic.
+10. Enter tcp to examine TCP communication.
+11. Enter http to inspect available HTTP packets, where present.
+12. Examine the source IP, destination IP, protocol, packet length and
+    information fields.
+13. Select Statistics → Protocol Hierarchy to view the distribution of
+    network protocols.
+14. Select Statistics → Conversations to examine communication between
+    network endpoints.
+15. Stop packet capture by clicking the red square button on the
+    toolbar.
+16. Click File → Save As and save the captured traffic in .pcapng
+    format.
+17. Record the important observations and attach relevant screenshots to
+    the practical report.
+
+Outcome: Network traffic was successfully captured and analyzed using
+Wireshark, and different protocols and communication patterns were
+examined.
+
+Reference: Wireshark Official User’s Guide – Capturing Live Network
+Data.
+
+------------------------------------------------------------------------
+
+Important practical notes
+
+A few details will help you avoid mistakes while performing these
+experiments:
+
+  -----------------------------------------------------------------------
+  Assignment                          Important point
+  ----------------------------------- -----------------------------------
+  1                                   Install tools before beginning
+                                      other experiments.
+
+  2                                   Use a write blocker for physical
+                                      evidence acquisition.
+
+  3                                   Autopsy performs file-system
+                                      analysis using Sleuth Kit
+                                      components.
+
+  4                                   Different artifact types may
+                                      require different forensic viewers.
+
+  5                                   Deleted-file recovery depends on
+                                      whether the data is still
+                                      recoverable.
+
+  6                                   Use test credentials; never expose
+                                      real passwords in your report.
+
+  7                                   Clipboard history only contains
+                                      entries if it was previously
+                                      enabled and retained.
+
+  8                                   Never execute suspicious files on
+                                      your normal workstation.
+
+  9                                   Maintain a proper chain of custody.
+
+  10                                  Memory acquisition is a live
+                                      process and can change system
+                                      memory.
+
+  11                                  Volatility 3 uses plugins and does
+                                      not require the old Volatility 2
+                                      profile workflow.
+
+  12                                  Use authorized network traffic for
+                                      packet capture.
+  -----------------------------------------------------------------------
+
+Official references for software documentation:
+
+-   Autopsy Documentation: https://www.autopsy.com/support/
+-   FTK Imager: https://www.exterro.com/ftk-imager
+-   Volatility 3 Documentation: https://volatility3.readthedocs.io/
+-   Wireshark Documentation: https://www.wireshark.org/docs/
+-   Eric Zimmerman’s Forensic Tools: https://ericzimmerman.github.io/
+
+The assignments are now arranged in a consistent practical-record
+format, with tools and operational steps rather than just theoretical
+procedures.
